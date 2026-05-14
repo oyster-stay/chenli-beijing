@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>陈粒北京歌友会 · 春日歌会 · 京上邻居</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #FEFAE0;
+    --sage: #A8D8A0;
+    --moss: #6F9C6E;
+    --forest: #2C4F2F;
+    --dark: #0a0f0a;
+    --dark-card: #111a12;
+    --dark-border: rgba(168, 216, 160, 0.12);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Noto Serif SC', 'Georgia', serif;
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── Typography ── */
+  .eyebrow { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+  .section-title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+  .text-sage { color: var(--sage); }
+  .text-muted { color: rgba(254, 250, 224, 0.5); }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 clamp(1.5rem, 4vw, 5rem); }
+
+  /* ── Corner marks ── */
+  .corner-marks { position: relative; }
+  .corner-marks::before, .corner-marks::after { content: ''; position: absolute; width: 18px; height: 18px; border-color: rgba(168,216,160,0.25); border-style: solid; pointer-events: none; }
+  .corner-marks::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+  .corner-marks::after  { top: 0; right: 0; border-width: 1px 1px 0 0; }
+  .cm-bl, .cm-br { position: absolute; width: 18px; height: 18px; border-color: rgba(168,216,160,0.25); border-style: solid; pointer-events: none; }
+  .cm-bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+  .cm-br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+  /* ── Nav ── */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; backdrop-filter: blur(20px); background: rgba(10,15,10,0.6); border-bottom: 1px solid var(--dark-border); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 0; }
+  .nav-logo { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.08em; }
+  .nav-links { display: flex; gap: 2.5rem; font-size: 0.85rem; font-weight: 500; }
+  .nav-links a { color: rgba(254,250,224,0.6); transition: color .3s; }
+  .nav-links a:hover { color: var(--sage); }
+  .nav-cta { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.6rem 1.6rem; border: 1px solid rgba(254,250,224,0.3); transition: all .4s; font-weight: 600; }
+  .nav-cta:hover { background: var(--sage); color: var(--dark); border-color: var(--sage); }
+  .nav-mobile { display: none; cursor: pointer; background: none; border: none; color: var(--cream); font-size: 1.5rem; }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 0 5rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #0a0f0a 0%, #0d1a0f 30%, #1a2e1c 60%, #0a0f0a 100%);
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 75% 50%, rgba(111,156,110,0.1), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(44,79,47,0.15), transparent 60%);
+  }
+  .hero-content { position: relative; z-index: 2; width: 100%; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; }
+  .hero-title {
+    font-size: clamp(2.8rem, 6.5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: rgba(254,250,224,0.7);
+    line-height: 1.9;
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .hero-meta { display: flex; gap: 2.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .hero-meta-item { border-left: 1px solid var(--dark-border); padding-left: 1.2rem; }
+  .hero-meta-label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.3rem; }
+  .hero-meta-value { font-size: 1rem; font-weight: 500; }
+  .hero-btns { display: flex; gap: 2rem; align-items: center; }
+
+  /* Poster card */
+  .hero-poster-wrap {
+    position: relative;
+    display: flex; justify-content: center;
+  }
+  .hero-poster-frame {
+    position: relative;
+    max-height: 80vh;
+    border: 1px solid rgba(168,216,160,0.15);
+    overflow: hidden;
+    box-shadow: 0 40px 100px -30px rgba(0,0,0,0.7), 0 0 80px rgba(111,156,110,0.08);
+    transition: transform .8s cubic-bezier(.2,.7,.2,1), box-shadow .8s;
+  }
+  .hero-poster-frame:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 50px 120px -30px rgba(0,0,0,0.8), 0 0 100px rgba(168,216,160,0.1);
+  }
+  .hero-poster-frame img {
+    display: block;
+    max-height: 80vh;
+    width: auto;
+    object-fit: contain;
+  }
+  /* Glow behind poster */
+  .hero-poster-glow {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%; height: 70%;
+    background: radial-gradient(circle, rgba(168,216,160,0.12) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  /* ── Rabbit image button ── */
+  .btn-rabbit {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+    width: 150px; height: 160px;
+    background: none; border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .4s cubic-bezier(.2,.7,.2,1), filter .4s;
+  }
+  .btn-rabbit:hover { transform: translateY(-5px) scale(1.08); filter: brightness(1.15) drop-shadow(0 12px 25px rgba(168,216,160,0.35)); }
+  .btn-rabbit img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .btn-rabbit-label {
+    position: absolute;
+    top: 52%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.08em;
+    text-align: center;
+    line-height: 1.3;
+    pointer-events: none;
+  }
+  .btn-rabbit-nav { width: 55px; height: 58px; }
+  .btn-rabbit-nav .btn-rabbit-label { font-size: 0.55rem; }
+  /* Regular buttons */
+  .btn-primary { display: inline-block; padding: 1rem 2.8rem; background: var(--cream); color: var(--dark); font-family: 'Noto Serif SC', serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; transition: all .4s; }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-2px); box-shadow: 0 20px 50px -20px rgba(168,216,160,0.3); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 500; color: rgba(254,250,224,0.7); transition: color .3s; }
+  .btn-ghost:hover { color: var(--sage); }
+  .btn-ghost .arrow { transition: transform .3s; }
+  .btn-ghost:hover .arrow { transform: translateX(4px); }
+
+  /* ── Section ── */
+  .section { padding: 8rem 0; }
+  .section-border { border-top: 1px solid var(--dark-border); }
+
+  /* ── About ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; margin-top: 4rem; }
+  .about-text { font-size: 1.05rem; color: rgba(254,250,224,0.65); line-height: 2; }
+  .about-features { display: grid; gap: 0; }
+  .about-feature { padding: 2rem 0; border-bottom: 1px solid var(--dark-border); display: grid; grid-template-columns: 3rem 1fr; gap: 1.5rem; align-items: start; }
+  .about-feature:last-child { border-bottom: none; }
+  .about-num { font-size: 1.5rem; font-weight: 500; color: var(--sage); }
+  .about-feature h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .about-feature p { font-size: 0.9rem; color: rgba(254,250,224,0.5); line-height: 1.7; }
+
+  /* ── Gallery ── */
+  .gallery-header { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .gallery-item { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--dark-card); cursor: pointer; }
+  .gallery-item.tall { grid-row: span 2; aspect-ratio: auto; }
+  .gallery-item-inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; background: linear-gradient(to top, rgba(10,15,10,0.8) 0%, transparent 60%); opacity: 0; transition: opacity .5s; }
+  .gallery-item:hover .gallery-item-inner { opacity: 1; }
+  .gallery-item-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+  .gallery-item-title { font-size: 1rem; font-weight: 500; margin-top: 0.3rem; }
+  .gallery-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgba(168,216,160,0.15); font-size: 3rem; font-weight: 500; transition: color .5s; }
+  .gallery-item:hover .gallery-placeholder { color: rgba(168,216,160,0.25); }
+  .setlist { margin-top: 3rem; padding: 3rem; border: 1px solid var(--dark-border); position: relative; }
+  .setlist-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 1.5rem; }
+  .setlist-songs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.6rem; font-size: 0.9rem; color: rgba(254,250,224,0.5); }
+  .setlist-songs span::before { content: '—  '; color: var(--sage); }
+
+  /* ── Register ── */
+  .register-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; margin-top: 4rem; }
+  .register-info h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem; }
+  .register-info p { color: rgba(254,250,224,0.55); margin-bottom: 2rem; line-height: 1.9; }
+  .register-steps { counter-reset: step; }
+  .register-step { counter-increment: step; padding: 1.5rem 0; border-bottom: 1px solid var(--dark-border); display: flex; gap: 1.5rem; align-items: baseline; }
+  .register-step::before { content: '0' counter(step); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--sage); flex-shrink: 0; width: 2rem; }
+  .register-step-text { font-size: 0.95rem; color: rgba(254,250,224,0.7); }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 800px; margin: 4rem auto 0; }
+  details { border-bottom: 1px solid var(--dark-border); }
+  details summary { padding: 1.8rem 0; display: flex; align-items: center; justify-content: space-between; gap: 2rem; cursor: pointer; list-style: none; font-size: 1.05rem; font-weight: 500; transition: color .3s; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary:hover { color: var(--sage); }
+  .faq-icon { width: 28px; height: 28px; flex-shrink: 0; border: 1px solid var(--dark-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 500; transition: transform .4s, border-color .4s, background .4s; }
+  details[open] .faq-icon { transform: rotate(45deg); background: var(--sage); border-color: var(--sage); color: var(--dark); }
+  .faq-answer { padding: 0 0 1.8rem 0; color: rgba(254,250,224,0.55); line-height: 1.9; animation: fadeDown .4s ease; }
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── Footer ── */
+  .footer { padding: 5rem 0 3rem; border-top: 1px solid var(--dark-border); }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+  .footer-desc { color: rgba(254,250,224,0.45); font-size: 0.9rem; line-height: 1.9; margin-top: 1rem; max-width: 360px; }
+  .footer-heading { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage); margin-bottom: 1.2rem; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.8rem; }
+  .footer-links a { font-size: 0.9rem; color: rgba(254,250,224,0.5); transition: color .3s; }
+  .footer-links a:hover { color: var(--sage); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--dark-border); font-size: 0.8rem; color: rgba(254,250,224,0.3); }
+
+  /* ── Scroll reveal ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal-d1 { transition-delay: .1s; }
+  .reveal-d2 { transition-delay: .25s; }
+
+  /* ── Hero entrance ── */
+  @keyframes hero-fade { 0% { opacity:0; transform:translateY(30px); filter:blur(4px); } 100% { opacity:1; transform:translateY(0); filter:blur(0); } }
+  .hero-anim { opacity: 0; animation: hero-fade 1.4s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero-anim-d1 { animation-delay: .2s; }
+  .hero-anim-d2 { animation-delay: .5s; }
+  .hero-anim-d3 { animation-delay: .8s; }
+  .hero-anim-d4 { animation-delay: 1.1s; }
+  .hero-anim-d5 { animation-delay: .6s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-mobile { display: block; }
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-poster-wrap { order: -1; }
+    .hero-poster-frame img { max-height: 50vh; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item.tall { grid-row: span 1; aspect-ratio: 4/3; }
+    .gallery-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .register-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .setlist-songs { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="nav-logo">陈粒的京上邻居</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">活动介绍</a>
+      <a href="#gallery">往期回顾</a>
+      <a href="#register">报名</a>
+      <a href="#faq">Q&A</a>
+    </div>
+    <a href="#register" class="nav-cta">立即报名</a>
+    <button class="nav-mobile" id="menuBtn">☰</button>
+    <div class="mobile-menu" id="mobileMenu" style="display:none; position:fixed; inset:0; background:rgba(10,15,10,.95); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:2rem; font-size:1.2rem;">
+      <a href="#home" class="mm-link">Home</a>
+      <a href="#about" class="mm-link">活动介绍</a>
+      <a href="#gallery" class="mm-link">往期回顾</a>
+      <a href="#register" class="mm-link">报名</a>
+      <a href="#faq" class="mm-link">Q&A</a>
+      <button id="menuClose" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--cream);font-size:1.5rem;cursor:pointer;">✕</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════ HOME / HERO ═══════ -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="hero-grid">
+
+      <!-- Left: Text -->
+      <div class="hero-left">
+        <div class="eyebrow hero-anim hero-anim-d1" style="margin-bottom:1.5rem;">
+          Chen Li · Fan's Meeting · 2026 Spring
+        </div>
+        <h1 class="hero-title hero-anim hero-anim-d2">
+          陈粒<br><span class="text-sage">春日歌会</span>
+        </h1>
+        <p class="hero-subtitle hero-anim hero-anim-d3">
+          粉丝自发组织的 Open Stage 歌友会。在三百平的全新场地里，和歌友们一起唱粒粒的歌，喝主题特调，交换物料，度过一个春日午后。
+        </p>
+        <div class="hero-meta hero-anim hero-anim-d4">
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">日期</div>
+            <div class="hero-meta-value">2026.03.22 周日</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">地点</div>
+            <div class="hero-meta-value">朝阳区团结湖<br>里外 Livewhy 排练室</div>
+          </div>
+        </div>
+        <div class="hero-btns hero-anim hero-anim-d4" style="align-items:flex-end;">
+          <a href="#register" class="btn-rabbit"><img src="rabbit.png" alt=""><span class="btn-rabbit-label">立即<br>报名</span></a>
+          <a href="#about" class="btn-ghost" style="margin-bottom:1.2rem;">了解详情 <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- Right: Poster -->
+      <div class="hero-poster-wrap hero-anim hero-anim-d5">
+        <div class="hero-poster-glow"></div>
+        <div class="hero-poster-frame corner-marks">
+          <span class="cm-bl"></span><span class="cm-br"></span>
+          <img src="spring_theme.jpg" alt="陈粒春日歌会海报" />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 活动介绍 ═══════ -->
+<section id="about" class="section section-border">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow" style="margin-bottom:1.5rem;">About the Gathering</div>
+      <h2 class="section-title" style="max-width:700px;">粉丝自发组织，<br>一起感受粒粒的<span class="text-sage">音乐</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal reveal-d1">
+        <p>本次歌友会为粉丝自发组织的活动，地点定在北京市朝阳区团结湖团结新里「里外 Livewhy 排练室」。场地全新升级，过年期间已扩建装修，目前约三百平，可容纳人数大大增加。</p>
+        <br>
+        <p>歌友会形式为 Open Stage，所有人都有机会上台唱歌！可以组队、Solo、或全场合唱陈粒及陈粒朋友相关的歌曲。每位参与者开放麦歌曲数为八首以内。</p>
+        <br>
+        <p>场地提供音响设备与键盘。吉他没有拾音器，想弹奏吉他的朋友最好自备。每位入场的朋友购买任意一杯酒水饮料即可（约 50 元左右）。</p>
+        <br>
+        <p style="color:var(--sage); font-weight:600; font-size:0.9rem;">⚠ 友情提示：本次活动为陈粒歌迷朋友们举办，陈粒本人不会来，请各位注意。</p>
+      </div>
+      <div class="about-features reveal reveal-d2">
+        <div class="about-feature">
+          <div class="about-num">01</div>
+          <div><h3>Open Stage</h3><p>舞台从 Open Mic 升级为 Open Stage，舞台效果和观众感受均大幅提升。所有人都有机会上台。</p></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-num">02</div>
+          <div><h3>陈粒主题特调</h3><p>当日 bar 提供陈粒主题饮品特调，含酒精与无酒精选项均有。还会准备粒粒的小卡送给大家。</p></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-num">03</div>
+          <div><h3>物料交换</h3><p>带上你的陈粒周边，与其他歌友交换故事与收藏。</p></div>
+        </div>
+        <div class="about-feature">
+          <div class="about-num">04</div>
+          <div><h3>三百平全新场地</h3><p>场地扩建装修后约三百平，容纳人数大大增加，空间更舒适自在。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 往期回顾 ═══════ -->
+<section id="gallery" class="section section-border">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <div>
+        <div class="eyebrow" style="margin-bottom:1.5rem;">Past Gatherings</div>
+        <h2 class="section-title">往期<span class="text-sage">回顾</span></h2>
+      </div>
+      <p class="text-muted" style="font-size:0.95rem; line-height:1.9;">以下是过去几期歌友会的部分记录。照片由现场摄影邻居拍摄，歌单来自当晚实际曲目。</p>
+    </div>
+    <div class="gallery-grid reveal reveal-d1">
+      <div class="gallery-item tall">
+        <div class="gallery-placeholder">壹</div>
+        <div class="gallery-item-inner"><div class="gallery-item-label">第三期 · 2025.12</div><div class="gallery-item-title">排练室弹唱</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">贰</div>
+        <div class="gallery-item-inner"><div class="gallery-item-label">第三期</div><div class="gallery-item-title">主题特调</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">叁</div>
+        <div class="gallery-item-inner"><div class="gallery-item-label">第二期 · 2025.09</div><div class="gallery-item-title">物料交换</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">肆</div>
+        <div class="gallery-item-inner"><div class="gallery-item-label">第二期</div><div class="gallery-item-title">合影留念</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">伍</div>
+        <div class="gallery-item-inner"><div class="gallery-item-label">第一期 · 2025.06</div><div class="gallery-item-title">第一次见面</div></div>
+      </div>
+    </div>
+    <div class="setlist corner-marks reveal reveal-d2">
+      <span class="cm-bl"></span><span class="cm-br"></span>
+      <div class="eyebrow" style="margin-bottom:0.3rem;">Setlist</div>
+      <div class="setlist-title">第三期歌单 · 12 首</div>
+      <div class="setlist-songs">
+        <span>奇妙能力歌</span><span>历历万乡</span><span>走马</span><span>小半</span>
+        <span>易燃易爆炸</span><span>七秒钟的记忆</span><span>虚拟</span><span>第七日</span>
+        <span>光</span><span>绝对占有 相对自由</span><span>种种</span><span>性空山</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 报名方法 ═══════ -->
+<section id="register" class="section section-border">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow" style="margin-bottom:1.5rem;">How to Register</div>
+      <h2 class="section-title">报名<span class="text-sage">方法</span></h2>
+    </div>
+    <div class="register-grid">
+      <div class="register-info reveal reveal-d1">
+        <h3>如何参加</h3>
+        <p>通过腾讯共享文档报名。无论是否上台演唱，都需要在文档左侧填上自己的名字。想要上台唱歌的朋友，在共享文档中填写歌名和姓名即可。</p>
+        <p>每位参与者开放麦歌曲数为八首以内。可以组队、Solo、或全场合唱。若退出活动请删除自己在文档里的名字，为后续想报名的朋友留出位置。</p>
+        <a href="https://docs.qq.com/sheet/DRktpaHZ0RVR6UE16?tab=BB08J2" target="_blank" class="btn-primary" style="margin-top:1.5rem;">打开报名文档 →</a>
+      </div>
+      <div class="register-steps reveal reveal-d2">
+        <div class="register-step"><div class="register-step-text">打开腾讯共享文档，在左侧填上你的名字（无论是否上台都要填）。</div></div>
+        <div class="register-step"><div class="register-step-text">想上台唱歌的朋友，在文档中填写歌名和姓名，每人最多八首。</div></div>
+        <div class="register-step"><div class="register-step-text">当天前往朝阳区团结湖团结新里「里外 Livewhy 排练室」，入场购买任意一杯酒水饮料即可（约 50 元）。</div></div>
+        <div class="register-step"><div class="register-step-text">尽情享受春日歌会！欢迎多多宣传，带更多朋友来玩。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FAQ ═══════ -->
+<section id="faq" class="section section-border">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="eyebrow" style="margin-bottom:1.5rem;">Q & A</div>
+      <h2 class="section-title">你可能想<span class="text-sage">知道</span></h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal">
+        <summary><span>具体地点在哪里？</span><span class="faq-icon">＋</span></summary>
+        <div class="faq-answer">北京市朝阳区团结湖团结新里，里外 Livewhy 排练室。场地全新扩建装修，约三百平。</div>
+      </details>
+      <details class="reveal reveal-d1">
+        <summary><span>入场需要门票吗？</span><span class="faq-icon">＋</span></summary>
+        <div class="faq-answer">无需购买门票。每位到场的朋友入场购买任意一杯酒水饮料即可，大约 50 元左右。</div>
+      </details>
+      <details class="reveal">
+        <summary><span>陈粒本人会来吗？</span><span class="faq-icon">＋</span></summary>
+        <div class="faq-answer">本次活动为陈粒歌迷朋友们自发举办的歌友会，陈粒本人不会到场，请各位注意。</div>
+      </details>
+      <details class="reveal reveal-d1">
+        <summary><span>怎么报名上台唱歌？</span><span class="faq-icon">＋</span></summary>
+        <div class="faq-answer">在腾讯共享文档中填写歌名和你的姓名即可。可以组队、Solo、或全场合唱陈粒及陈粒朋友相关的歌曲，每人最多八首。</div>
+      </details>
+      <details class="reveal">
+        <summary><span>不上台唱歌也可以来吗？</span><span class="faq-icon">＋</span></summary>
+        <div class="faq-answer">当然可以！无论是否上台都欢迎来玩，但都需要在共享文档左侧填上自己的名字。</div>
+      </details>
+      <details class="reveal reveal-d1">
+        <summary><span>场地提供什么设备？</span><span class="faq-icon">＋</span></summary>
+        <div class="faq-answer">场地提供音响设备和键盘。吉他没有拾音器，想弹奏吉他的朋友最好自带。</div>
+      </details>
+      <details class="reveal">
+        <summary><span>物料交换是什么意思？</span><span class="faq-icon">＋</span></summary>
+        <div class="faq-answer">你可以带上自己收藏的陈粒相关周边（专辑、海报、手幅、自制物等），在现场与其他歌友自由交换。非强制参与，纯属好玩。</div>
+      </details>
+      <details class="reveal reveal-d1">
+        <summary><span>有什么饮品？</span><span class="faq-icon">＋</span></summary>
+        <div class="faq-answer">bar 提供含酒精和无酒精饮品，当日会有陈粒主题的饮品特调，还会准备粒粒的小卡送给大家。</div>
+      </details>
+      <details class="reveal">
+        <summary><span>如果不去了怎么办？</span><span class="faq-icon">＋</span></summary>
+        <div class="faq-answer">若退出活动，请删除自己在共享文档里的名字，为后续想报名的朋友留出位置。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="nav-logo" style="font-size:1.2rem;">陈粒的京上邻居</div>
+        <p class="footer-desc">一个由听者自发组织的小型音乐聚会。我们相信音乐发生在人与人之间，而不只是台与人之间。</p>
+      </div>
+      <div>
+        <div class="footer-heading">导览</div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">活动介绍</a></li>
+          <li><a href="#gallery">往期回顾</a></li>
+          <li><a href="#register">报名方法</a></li>
+          <li><a href="#faq">Q&A</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">联系</div>
+        <ul class="footer-links">
+          <li><a href="#">hello@jingshanglinju.cn</a></li>
+          <li><a href="#">微信 · jingshang_linju</a></li>
+          <li><a href="#">小红书 · @京上邻居</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 陈粒的京上邻居</span>
+      <span style="color:var(--moss);">made with quiet care in beijing</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Mobile menu
+  document.getElementById('menuBtn')?.addEventListener('click', () => {
+    document.getElementById('mobileMenu').style.display = 'flex';
+  });
+  document.getElementById('menuClose')?.addEventListener('click', () => {
+    document.getElementById('mobileMenu').style.display = 'none';
+  });
+  document.querySelectorAll('.mm-link').forEach(a => {
+    a.addEventListener('click', () => { document.getElementById('mobileMenu').style.display = 'none'; });
+  });
+</script>
+</body>
+</html>
